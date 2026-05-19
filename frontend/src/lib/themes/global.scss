@@ -1,0 +1,33 @@
+// Workaround to not display twice the title of two pages while navigating between those.
+// Not perfect, as navigating from start/end page to an island page will have for effect to shift the title in the toolbar.
+// But still better than displaying twice a title.
+div.split-pane + div.split-pane {
+  .toolbar {
+    display: none;
+  }
+}
+
+// Workaround to avoid extra styling in bottom sheet, that was introduced in gix https://github.com/dfinity/gix-components/pull/628/files#diff-cb6285c9f761dc189f57123ab2426f1ce3bbb85d99ed0be3a06b5889e8299286R53-R55
+[data-tid="bottom-sheet"] > span {
+  display: contents !important;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--card-background) 0px,
+    var(--elements-divider) 50%,
+    var(--card-background) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}

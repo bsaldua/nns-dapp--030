@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- CONTENT_SECURITY_POLICY -->
+
+    <!-- ROBOTS -->
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <title>Network Nervous System</title>
+
+    <meta
+      content="Dapp for Staking Neurons + Voting Onchain"
+      name="description"
+    />
+    <meta content="Network Nervous System" property="og:title" />
+    <meta
+      content="Dapp for Staking Neurons + Voting Onchain"
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="https://nns.ic0.app/" property="og:url" />
+    <meta
+      content="https://nns.ic0.app/assets/social-image.png"
+      property="og:image"
+    />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="Network Nervous System" name="twitter:title" />
+    <meta
+      content="Dapp for Staking Neurons + Voting Onchain"
+      name="twitter:description"
+    />
+    <meta
+      content="https://nns.ic0.app/assets/social-image.png"
+      name="twitter:image"
+    />
+    <meta content="@dfinity" name="twitter:creator" />
+
+    <link href="https://nns.ic0.app/" rel="canonical" />
+
+    <link rel="manifest" href="/manifest.json" crossorigin="anonymous" />
+
+    <link href="/sitemap.xml" rel="sitemap" type="application/xml" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="%sveltekit.assets%/assets/favicons/icon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="%sveltekit.assets%/assets/favicons/icon-16x16.png"
+    />
+    <link rel="shortcut icon" href="%sveltekit.assets%/favicon.ico" />
+
+    <!-- iOS meta tags & icons -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="#383c3c" />
+    <meta name="apple-mobile-web-app-title" content="Network Nervous System" />
+    <link
+      rel="apple-touch-icon"
+      href="%sveltekit.assets%/assets/favicons/apple-touch-icon.png"
+    />
+    <link
+      rel="mask-icon"
+      href="%sveltekit.assets%/assets/favicons/safari-pinned-tab.svg"
+      color="#12022E"
+    />
+
+    <!-- MS -->
+    <meta name="msapplication-TileColor" content="#12022E" />
+    <meta
+      name="msapplication-config"
+      content="%sveltekit.assets%/assets/favicons/browserconfig.xml"
+    />
+
+    <meta name="theme-color" content="#352652" />
+
+    <!-- Init theme as fast as possible -->
+    <script theme-loader>
+      try {
+        const isDarkPreferred = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const currentTheme =
+          localStorage.nnsTheme === null ||
+          localStorage.nnsTheme === undefined ||
+          localStorage.nnsTheme === ""
+            ? undefined
+            : JSON.parse(localStorage.nnsTheme);
+
+        // Attribute is the value of THEME_ATTRIBUTE constant
+        document.documentElement.setAttribute(
+          "theme",
+          currentTheme ?? (isDarkPreferred ? "dark" : "light")
+        );
+      } catch (error) {
+        console.error("Error initializing theme", error);
+      }
+    </script>
+
+    <!-- Init menu as fast as possible as well -->
+    <script menu-loader>
+      try {
+        const currentMenu = !localStorage.nnsMenu
+          ? undefined
+          : JSON.parse(localStorage.nnsMenu);
+
+        document.documentElement.setAttribute(
+          "menu",
+          currentMenu ?? "expanded"
+        );
+      } catch (error) {
+        console.error("Error initializing menu", error);
+      }
+    </script>
+
+    <!-- LINKS_PRELOADER -->
+
+    %sveltekit.head%
+
+    <style>
+      #app-spinner {
+        --spinner-size: 30px;
+
+        width: var(--spinner-size);
+        height: var(--spinner-size);
+
+        animation: app-spinner-linear-rotate 2000ms linear infinite;
+
+        position: absolute;
+        top: calc(50% - (var(--spinner-size) / 2));
+        left: calc(50% - (var(--spinner-size) / 2));
+
+        --radius: 45px;
+        --circumference: calc(3.14159265359 * var(--radius) * 2);
+
+        --start: calc((1 - 0.05) * var(--circumference));
+        --end: calc((1 - 0.8) * var(--circumference));
+      }
+
+      #app-spinner circle {
+        stroke-dasharray: var(--circumference);
+        stroke-width: 10%;
+        transform-origin: 50% 50% 0;
+
+        transition-property: stroke;
+
+        animation-name: app-spinner-stroke-rotate-100;
+        animation-duration: 4000ms;
+        animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1);
+        animation-iteration-count: infinite;
+
+        fill: transparent;
+        stroke: currentColor;
+
+        transition: stroke-dashoffset 225ms linear;
+      }
+
+      @keyframes app-spinner-linear-rotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes app-spinner-stroke-rotate-100 {
+        0% {
+          stroke-dashoffset: var(--start);
+          transform: rotate(0);
+        }
+        12.5% {
+          stroke-dashoffset: var(--end);
+          transform: rotate(0);
+        }
+        12.5001% {
+          stroke-dashoffset: var(--end);
+          transform: rotateX(180deg) rotate(72.5deg);
+        }
+        25% {
+          stroke-dashoffset: var(--start);
+          transform: rotateX(180deg) rotate(72.5deg);
+        }
+
+        25.0001% {
+          stroke-dashoffset: var(--start);
+          transform: rotate(270deg);
+        }
+        37.5% {
+          stroke-dashoffset: var(--end);
+          transform: rotate(270deg);
+        }
+        37.5001% {
+          stroke-dashoffset: var(--end);
+          transform: rotateX(180deg) rotate(161.5deg);
+        }
+        50% {
+          stroke-dashoffset: var(--start);
+          transform: rotateX(180deg) rotate(161.5deg);
+        }
+
+        50.0001% {
+          stroke-dashoffset: var(--start);
+          transform: rotate(180deg);
+        }
+        62.5% {
+          stroke-dashoffset: var(--end);
+          transform: rotate(180deg);
+        }
+        62.5001% {
+          stroke-dashoffset: var(--end);
+          transform: rotateX(180deg) rotate(251.5deg);
+        }
+        75% {
+          stroke-dashoffset: var(--start);
+          transform: rotateX(180deg) rotate(251.5deg);
+        }
+
+        75.0001% {
+          stroke-dashoffset: var(--start);
+          transform: rotate(90deg);
+        }
+        87.5% {
+          stroke-dashoffset: var(--end);
+          transform: rotate(90deg);
+        }
+        87.5001% {
+          stroke-dashoffset: var(--end);
+          transform: rotateX(180deg) rotate(341.5deg);
+        }
+        100% {
+          stroke-dashoffset: var(--start);
+          transform: rotateX(180deg) rotate(341.5deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div>%sveltekit.body%</div>
+
+    <!-- All resources required to boot the dapp can take some times to be downloaded on the IC. -->
+    <!-- That's why we are displaying a spinner while the dapp is starting. -->
+    <!-- Spinner which is then removed as soon as the authentication is initialized (regardless if sign-in or sign-out) -->
+    <svg
+      id="app-spinner"
+      preserveAspectRatio="xMidYMid meet"
+      focusable="false"
+      aria-hidden="true"
+      data-tid="spinner"
+      viewBox="0 0 100 100"
+    >
+      <circle cx="50%" cy="50%" r="45" />
+    </svg>
+
+    <!-- SCRIPT_LOADER -->
+  </body>
+</html>

@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+(("${BASH_VERSINFO[0]}" >= 5)) || {
+  echo "ERROR:  Please use a newer version of bash.  The minimum supported bash version is 5.  Yours appears to be '${BASH_VERSINFO[0]}'" >&2
+  exit 1
+}
+
+if test -d scripts && test -e Dockerfile; then
+  : "OK: We appear to be in the root of the repo."
+else
+  echo "ERROR: Please run from the root of the nns-dapp repo." >&2
+  exit 1
+fi
+
+SOURCE_DIR="$PWD/scripts"
+PATH="$SOURCE_DIR:$PATH"
+
+print_help() {
+  cat <<-"EOF"
+
+	Build nns-dapp.wasm.gz inside docker. This creates:
+	- An "out" directory in the project directory containing all build artefacts.
+	  Note: If the "out" directory already exists, it will be deleted and replaced.
+	- The following artefacts are also added to the project directory:
+	  - assets.tar.xz
+	  - nns-dapp.wasm.gz
+	  - sns_aggregator.wasm.gz
+	  - "nns-dapp-arg-${DFX_NETWORK}.did"
+	  - "nns-dapp-arg-${DFX_NETWORK}.bin"
+
+	EOF
+  print_docker_help
+}
+
+print_docker_help() {
+  cat <<-"EOF"
+	Note: If the docker build fails, it may help to build from a clean cache:
+
+	  ./scripts/docker-build -- --no-cache
+
+	EOF
+}
+
+# Source the clap.bash file ---------------------------------------------------
+source "$SOURCE_DIR/clap.bash"
+# Define options
+clap.define short=n long=network desc="The dfx network to use" variable=DFX_NETWORK default="mainnet"
+clap.define short=t long=target desc="The target in the docker file" variable=DFX_TARGET default="scratch"
+# Source the output file ----------------------------------------------------------
+source "$(clap.build)"
+
+echo "DFX_NETWORK: $DFX_NETWORK"
+echo "PWD: $PWD"
+
+if [[ "${CLAP_VERBOSE:-}" == "true" ]]; then
+  PROGRESS="--progress=plain"
+else
+  PROGRESS="--progress=auto"
+fi
+
+image_name="nns-dapp-$DFX_NETWORK"
+
+echo "The following image name will be used: $image_name"
+
+# All the files in the final docker stage will be copied to this directory:
+OUTDIR=out
+rm -rf "${OUTDIR:-not-the-file-you-were-looking-for}"
+# These files will be copied out of OUTDIR into the repository root.
+# In normal production builds, only these files will be generated,
+# but a small code change can easily produce much more.  We ensure that
+# even in such circumstances only expected files end up in ./.
+assets=(assets.tar.xz nns-dapp.wasm.gz sns_aggregator.wasm.gz "nns-dapp-arg-${DFX_NETWORK}.did" "nns-dapp-arg-${DFX_NETWORK}.bin")
+for file in "${assets[@]}"; do
+  rm -f "$file"
+done
+
+COMMIT="$(git rev-parse HEAD)"
+
+set -x
+docker build --target check-environment .
+
+GLOBAL_NETWORK_CONFIG_PATH="$HOME/.config/dfx/networks.json"
+# Docker cannot access files outside the local directory.
+LOCAL_COPY_OF_GLOBAL_CONFIG="global-config.json"
+if test -e "$GLOBAL_NETWORK_CONFIG_PATH"; then
+  cp "$GLOBAL_NETWORK_CONFIG_PATH" "$LOCAL_COPY_OF_GLOBAL_CONFIG"
+else
+  echo "{}" >"$LOCAL_COPY_OF_GLOBAL_CONFIG"
+fi
+
+if DOCKER_BUILDKIT=1 docker build \
+  --target "$DFX_TARGET" \
+  "$PROGRESS" \
+  --build-arg DFX_NETWORK="$DFX_NETWORK" \
+  --build-arg COMMIT="$COMMIT" \
+  -t "$image_name" \
+  -o "$OUTDIR" . \
+  "${@+${@}}"; then
+  echo "SUCCESS: Docker build has succeeded."
+else
+  set +x
+  {
+    echo "ERROR: Docker build failed."
+    print_docker_help
+    exit 1
+  } >&2
+fi
+
+rm -f global-config.json
+set +x
+
+for file in "${assets[@]}"; do
+  if test -d "$OUTDIR/$file"; then
+    shafile="$OUTDIR/$file.sha256sums"
+    find "$OUTDIR/$file" -type f | grep -v node_modules | awk '{print $2, $1}' | sort | xargs sha256sum >"$shafile"
+    echo "Shas for dir '$file' are in '$shafile'."
+  else
+    cp "$OUTDIR/$file" "$file"
+    shasum -a 256 "$file"
+  fi
+done
+
+echo FIN

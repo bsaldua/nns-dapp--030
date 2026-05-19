@@ -1,0 +1,100 @@
+import ImportTokenReview from "$lib/components/accounts/ImportTokenReview.svelte";
+import type { IcrcTokenMetadata } from "$lib/types/icrc";
+import { principal } from "$tests/mocks/sns-projects.mock";
+import { ImportTokenReviewPo } from "$tests/page-objects/ImportTokenReview.page-object";
+import { JestPageObjectElement } from "$tests/page-objects/jest.page-object";
+import { render } from "$tests/utils/svelte.test-utils";
+import type { Principal } from "@icp-sdk/core/principal";
+
+describe("ImportTokenReview", () => {
+  const tokenMetaData = {
+    name: "Tetris",
+    symbol: "TET",
+    logo: "https://tetris.tet/logo.png",
+  } as IcrcTokenMetadata;
+  const renderComponent = (props: {
+    ledgerCanisterId: Principal;
+    indexCanisterId: Principal | undefined;
+    tokenMetaData: IcrcTokenMetadata;
+  }) => {
+    const onBack = vi.fn();
+    const onConfirm = vi.fn();
+
+    const { container } = render(ImportTokenReview, {
+      props,
+      events: {
+        nnsConfirm: onConfirm,
+        nnsBack: onBack,
+      },
+    });
+
+    return {
+      po: ImportTokenReviewPo.under(new JestPageObjectElement(container)),
+      onConfirm,
+      onBack,
+    };
+  };
+
+  it("should render token meta information", async () => {
+    const { po } = renderComponent({
+      ledgerCanisterId: principal(0),
+      indexCanisterId: undefined,
+      tokenMetaData,
+    });
+
+    expect(await po.getTokenName()).toEqual("Tetris");
+    expect(await po.getTokenSymbol()).toEqual("TET");
+    expect(await po.getLogoSource()).toEqual("https://tetris.tet/logo.png");
+  });
+
+  it("should render ledger canister id", async () => {
+    const { po } = renderComponent({
+      ledgerCanisterId: principal(0),
+      indexCanisterId: undefined,
+      tokenMetaData,
+    });
+
+    expect(await po.getLedgerCanisterIdPo().getCanisterIdText()).toEqual(
+      principal(0).toText()
+    );
+    expect(await po.getLedgerCanisterIdPo().getLabelText()).toEqual(
+      "Ledger Canister ID"
+    );
+  });
+
+  it("should render index canister id", async () => {
+    const { po } = renderComponent({
+      ledgerCanisterId: principal(0),
+      indexCanisterId: principal(1),
+      tokenMetaData,
+    });
+
+    expect(await po.getIndexCanisterIdPo().getCanisterIdText()).toEqual(
+      principal(1).toText()
+    );
+    expect(await po.getIndexCanisterIdPo().getLabelText()).toEqual(
+      "Index Canister ID"
+    );
+  });
+
+  it("should dispatch events on buttons click", async () => {
+    const { po, onBack, onConfirm } = renderComponent({
+      ledgerCanisterId: principal(0),
+      indexCanisterId: undefined,
+      tokenMetaData,
+    });
+
+    expect(onBack).not.toHaveBeenCalled();
+    expect(onConfirm).not.toHaveBeenCalled();
+
+    await po.getConfirmButtonPo().click();
+
+    expect(onBack).not.toHaveBeenCalled();
+    expect(onConfirm).toBeCalledTimes(1);
+
+    await po.getBackButtonPo().click();
+
+    expect(onBack).toBeCalledTimes(1);
+    expect(onConfirm).toBeCalledTimes(1);
+  });
+});

@@ -1,0 +1,17 @@
+@mixin wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--padding);
+
+  color: var(--background-contrast);
+}
+
+@mixin title {
+  margin: 0;
+  font-size: var(--font-size-h4);
+}
+
+@mixin text {
+  margin: 0;
+}

@@ -1,0 +1,81 @@
+{
+  "neuron_state": {
+    "Unspecified": "",
+    "Locked": "Locked",
+    "Spawning": "Spawning",
+    "Dissolved": "Unlocked",
+    "Dissolving": "Dissolving"
+  },
+  "topics": {
+    "Unspecified": "All Except Governance, and SNS & Neurons' Fund",
+    "NeuronManagement": "Neuron Management",
+    "ExchangeRate": "Exchange Rate",
+    "NetworkEconomics": "Network Economics",
+    "Governance": "Governance",
+    "NodeAdmin": "Node Admin",
+    "ParticipantManagement": "Participant Management",
+    "SubnetManagement": "Subnet Management",
+    "NetworkCanisterManagement": "Application Canister Management",
+    "Kyc": "KYC",
+    "NodeProviderRewards": "Node Provider Rewards",
+    "SnsDecentralizationSale": "SNS Decentralization Swap",
+    "IcOsVersionElection": "IC OS Version Election",
+    "IcOsVersionDeployment": "IC OS Version Deployment",
+    "SnsAndCommunityFund": "SNS & Neurons' Fund",
+    "ApiBoundaryNodeManagement": "API Boundary Node Management",
+    "SubnetRental": "Subnet Rental",
+    "ProtocolCanisterManagement": "Protocol Canister Management",
+    "ServiceNervousSystemManagement": "Service Nervous System Management"
+  },
+  "topics_description": {
+    "Unspecified": "",
+    "NeuronManagement": "A special topic by means of which a neuron can be managed by the followees for this topic (in this case, there is no fallback to default). Votes on this topic are not included in the voting history of the neuron. For proposals on this topic, only the neuron’s followees on the topic that the proposals pertain to are allowed to vote. Because the set of eligible voters of proposals on this topic is restricted, proposals on this topic have a shorter than normal voting period.",
+    "ExchangeRate": "All proposals provide information in “real time” about the market value of ICP, as measured by an International Monetary Fund (IMF) Special Drawing Right (SDR) , which allows the NNS to convert ICP to cycles (which power computation) at a rate that keeps their real-world cost constant. Because proposals on this topic are very frequent, they have a shorter voting period, and votes on this topic are not included in the voting history of the neuron.",
+    "NetworkEconomics": "Proposals that administer network economics — for example, determining what rewards should be paid to node providers.",
+    "Governance": "All proposals that administer governance — for example, motions and the configuration of certain parameters.",
+    "NodeAdmin": "All proposals that administer node machines somehow, including but not limited to upgrading or configuring the OS, upgrading or configuring the virtual machine framework, and upgrading or configuring the node replica software.",
+    "ParticipantManagement": "All proposals that administer network participants — for example, granting and revoking DCIDs (data center identities) or NOIDs (node operator identities).",
+    "SubnetManagement": "All proposals that administer network subnets — for example, creating new subnets, adding and removing subnet nodes, and splitting subnets.",
+    "NetworkCanisterManagement": "All proposals to manage NNS-controlled canisters not covered by other topics (Protocol Canister Management or Service Nervous System Management).",
+    "Kyc": "Proposals that update KYC information for regulatory purposes — for example, during the initial Genesis distribution of ICP in the form of neurons.",
+    "NodeProviderRewards": "Topic for proposals to reward node providers.",
+    "SnsDecentralizationSale": "SNS Decentralization Swap.",
+    "IcOsVersionElection": "Proposals handling election of IC OS versions.",
+    "IcOsVersionDeployment": "Proposals handling deployments of IC OS versions.",
+    "SnsAndCommunityFund": "Proposals relating to service nervous systems (SNS) and Neurons' Fund.",
+    "ApiBoundaryNodeManagement": "Proposals related to the management of API boundary nodes.",
+    "SubnetRental": "Proposals related to renting a subnet — for example a subnet rental request.",
+    "ProtocolCanisterManagement": "All proposals to manage protocol canisters, which are considered part of the ICP protocol and are essential for its proper functioning.",
+    "ServiceNervousSystemManagement": "All proposals to manage the canisters of service nervous systems (SNS), including upgrading relevant canisters and managing SNS framework canister WASMs through SNS-W."
+  },
+  "rewards": {
+    "Unknown": "Unknown",
+    "AcceptVotes": "Accepting Votes",
+    "ReadyToSettle": "Ready to Settle",
+    "Settled": "Settled",
+    "Ineligible": "Ineligible"
+  },
+  "rewards_description": {
+    "Unknown": "",
+    "AcceptVotes": "The proposal is still accepting votes, for the purpose of voting rewards.",
+    "ReadyToSettle": "The proposal is no longer accepting votes. It is due to settle in the next reward event.",
+    "Settled": "The proposal has been taken into account in a reward event.",
+    "Ineligible": "The proposal is not eligible to be taken into account in a reward event."
+  },
+  "status": {
+    "Unknown": "Unknown",
+    "Open": "Open",
+    "Rejected": "Rejected",
+    "Accepted": "Adopted",
+    "Executed": "Executed",
+    "Failed": "Failed"
+  },
+  "status_description": {
+    "Unknown": "",
+    "Open": "A decision has not yet been made to adopt or reject the proposal.",
+    "Rejected": "The proposal has been rejected.",
+    "Accepted": "The proposal has been adopted. Either execution has not yet started, or it has started but the outcome is not yet known.",
+    "Executed": "The proposal was adopted and successfully executed.",
+    "Failed": "The proposal was adopted, but execution failed."
+  }
+}

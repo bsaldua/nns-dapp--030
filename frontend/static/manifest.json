@@ -1,0 +1,23 @@
+{
+  "name": "Network Nervous System",
+  "short_name": "Network Nervous System",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#352652",
+  "background_color": "#352652",
+  "description": "Dapp for Staking Neurons + Voting Onchain",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/assets/favicons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/favicons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
